@@ -1,0 +1,14 @@
+{
+  "domain": "shark_local",
+  "name": "Shark Local",
+  "codeowners": ["@chasemakes"],
+  "config_flow": true,
+  "dhcp": [{ "registered_devices": true }, { "macaddress": "F0B040*" }],
+  "documentation": "https://github.com/chasemakes/ha-shark",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/chasemakes/ha-shark/issues",
+  "loggers": ["aiomqtt"],
+  "requirements": ["aiomqtt==2.5.1", "getmac==0.9.5"],
+  "version": "0.1.0"
+}

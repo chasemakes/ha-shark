@@ -1,0 +1,45 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This vacuum is already set up.",
+      "already_in_progress": "This vacuum is already being set up.",
+      "different_vacuum": "That address belongs to a different vacuum.",
+      "not_supported": "This is not a Shark vacuum that can be controlled locally.",
+      "reconfigure_successful": "The address was updated."
+    },
+    "error": {
+      "cannot_connect": "No Shark vacuum answered at that address. Check that it is on and connected to Wi-Fi. Some models can't be controlled locally."
+    },
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "data": { "name": "Name" },
+        "description": "Add the Shark vacuum at {host}?"
+      },
+      "reconfigure": {
+        "data": { "host": "IP address" },
+        "description": "Enter the vacuum's new address."
+      },
+      "user": {
+        "data": { "host": "IP address", "name": "Name" },
+        "data_description": {
+          "host": "You can find this in your router's app.",
+          "name": "For example, Upstairs Vacuum."
+        },
+        "description": "Connect directly to a Shark vacuum on your network. You don't need a Shark account."
+      }
+    }
+  },
+  "entity": {
+    "sensor": { "problem": { "name": "Problem" } }
+  },
+  "exceptions": {
+    "cannot_connect": { "message": "The vacuum is not answering." },
+    "command_failed": {
+      "message": "The vacuum did not answer. Check that it is on and connected to Wi-Fi."
+    },
+    "unknown_room": {
+      "message": "These rooms are no longer on the vacuum's map: {rooms}. Match the vacuum's rooms to your areas again in its settings."
+    }
+  }
+}

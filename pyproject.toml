@@ -1,0 +1,36 @@
+[project]
+name = "ha-shark"
+version = "0.1.0"
+description = "Local control of Shark robot vacuums for Home Assistant"
+requires-python = ">=3.14.2"
+
+[dependency-groups]
+dev = [
+  "aiomqtt==2.5.1",
+  "getmac==0.9.5",
+  "habluetooth==7.1.2", # The test kit needs the version Home Assistant pins.
+  "pytest-homeassistant-custom-component==0.13.375",
+  "ruff==0.14.3",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["ASYNC", "B", "D", "E", "F", "I", "RUF", "SIM", "UP", "W"]
+ignore = ["ASYNC109", "D203", "D213", "RUF012"]
+allowed-confusables = ["’"] # The Shark app uses this in room names.
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["custom_components", "tests"]
